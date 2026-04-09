@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meteo Publique - MVP</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="shortcut icon" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-theme="light">
+    <main class="app">
+      <header class="app-header">
+        <h1>Meteo Publique</h1>
+        <p id="subtitle">
+          MVP: consommation d'une API publique, structuration des donnees,
+          gestion du chargement et des erreurs.
+        </p>
+        <div class="top-controls">
+          <button id="lang-toggle" type="button" class="small-btn">EN</button>
+          <button id="theme-toggle" type="button" class="small-btn">
+            Mode sombre
+          </button>
+        </div>
+      </header>
+
+      <section class="search-panel" aria-label="Recherche de ville">
+        <form id="search-form" class="search-form" novalidate>
+          <label id="city-label" for="city-input">Ville</label>
+          <div class="search-row">
+            <input
+              id="city-input"
+              name="city"
+              type="text"
+              placeholder="Ex: Paris"
+              autocomplete="off"
+              required
+            />
+            <button id="search-btn" type="submit">Rechercher</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="status-panel" aria-live="polite">
+        <p id="loader" class="loader hidden">Chargement des donnees...</p>
+        <p id="error" class="error hidden" role="alert"></p>
+      </section>
+
+      <section id="result" class="result hidden" aria-label="Resultats meteo">
+        <article class="current-card">
+          <h2 id="city-name">-</h2>
+          <p id="current-temp" class="temperature">-</p>
+          <p id="current-details">-</p>
+        </article>
+
+        <article class="forecast-card">
+          <h3 id="forecast-title">Previsions (3 jours)</h3>
+          <div id="forecast-list" class="forecast-list"></div>
+        </article>
+      </section>
+
+      <section class="data-panel" aria-label="Comparaison des donnees">
+        <h3 id="data-title">Donnees brutes vs donnees structurees</h3>
+        <div class="data-grid">
+          <article class="data-card">
+            <h4 id="raw-title">Donnees brutes (API)</h4>
+            <pre id="raw-data">-</pre>
+          </article>
+          <article class="data-card">
+            <h4 id="structured-title">Donnees structurees (app)</h4>
+            <pre id="structured-data">-</pre>
+          </article>
+        </div>
+      </section>
+
+      <footer class="app-footer" aria-label="Credits">
+        <p>
+          Conçu par
+          <a
+            href="https://code-wave-eight.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >M.G.N CodeWave</a
+          >
+        </p>
+      </footer>
+    </main>
+
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
