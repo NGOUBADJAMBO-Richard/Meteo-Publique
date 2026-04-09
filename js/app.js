@@ -1,5 +1,9 @@
 const GEO_ENDPOINT = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_ENDPOINT = "https://api.open-meteo.com/v1/forecast";
+const STORAGE_KEYS = {
+  lang: "meteo-public-lang",
+  theme: "meteo-public-theme",
+};
 
 const DOM = {
   form: document.getElementById("search-form"),
@@ -23,6 +27,7 @@ const DOM = {
   currentDetails: document.getElementById("current-details"),
   forecastList: document.getElementById("forecast-list"),
   appTitle: document.querySelector(".app-header h1"),
+  searchHelp: document.getElementById("search-help"),
 };
 
 const state = {
@@ -52,6 +57,10 @@ const i18n = {
     unknownError: "Une erreur inconnue est survenue.",
     wind: "Vent",
     variableConditions: "Conditions variables",
+    searchHelp: "Saisissez un nom de ville puis lancez la recherche.",
+    langToggleAria: "Passer l'interface en anglais",
+    themeToLightAria: "Activer le mode clair",
+    themeToDarkAria: "Activer le mode sombre",
   },
   en: {
     title: "Public Weather",
@@ -74,6 +83,10 @@ const i18n = {
     unknownError: "An unknown error occurred.",
     wind: "Wind",
     variableConditions: "Variable conditions",
+    searchHelp: "Type a city name, then submit your search.",
+    langToggleAria: "Switch interface to French",
+    themeToLightAria: "Enable light mode",
+    themeToDarkAria: "Enable dark mode",
   },
 };
 
@@ -102,6 +115,7 @@ const WEATHER_LABELS = {
 initializeApp();
 
 function initializeApp() {
+  hydrateStateFromStorage();
   applyLanguage();
   applyTheme();
 
@@ -116,11 +130,13 @@ function getTranslation() {
 
 function toggleLanguage() {
   state.lang = state.lang === "fr" ? "en" : "fr";
+  savePreference(STORAGE_KEYS.lang, state.lang);
   applyLanguage();
 }
 
 function toggleTheme() {
   state.theme = state.theme === "light" ? "dark" : "light";
+  savePreference(STORAGE_KEYS.theme, state.theme);
   applyTheme();
 }
 
@@ -263,14 +279,20 @@ function applyLanguage() {
   DOM.cityLabel.textContent = t.cityLabel;
   DOM.cityInput.placeholder = t.cityPlaceholder;
   DOM.searchBtn.textContent = t.search;
+  DOM.searchHelp.textContent = t.searchHelp;
   DOM.loader.textContent = t.loading;
   DOM.forecastTitle.textContent = t.forecast;
   DOM.dataTitle.textContent = t.dataTitle;
   DOM.rawTitle.textContent = t.rawTitle;
   DOM.structuredTitle.textContent = t.structuredTitle;
   DOM.langToggle.textContent = state.lang === "fr" ? "EN" : "FR";
+  DOM.langToggle.setAttribute("aria-label", t.langToggleAria);
   DOM.themeToggle.textContent =
     state.theme === "light" ? t.themeDark : t.themeLight;
+  DOM.themeToggle.setAttribute(
+    "aria-label",
+    state.theme === "light" ? t.themeToDarkAria : t.themeToLightAria,
+  );
 }
 
 function applyTheme() {
@@ -279,6 +301,40 @@ function applyTheme() {
   document.body.setAttribute("data-theme", state.theme);
   DOM.themeToggle.textContent =
     state.theme === "light" ? t.themeDark : t.themeLight;
+  DOM.themeToggle.setAttribute(
+    "aria-label",
+    state.theme === "light" ? t.themeToDarkAria : t.themeToLightAria,
+  );
+  DOM.themeToggle.setAttribute("aria-pressed", String(state.theme === "dark"));
+}
+
+function hydrateStateFromStorage() {
+  const savedLang = readPreference(STORAGE_KEYS.lang);
+  const savedTheme = readPreference(STORAGE_KEYS.theme);
+
+  if (savedLang === "fr" || savedLang === "en") {
+    state.lang = savedLang;
+  }
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    state.theme = savedTheme;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Local storage can be unavailable in some contexts; app still works.
+  }
+}
+
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
 function setLoading(isLoading) {

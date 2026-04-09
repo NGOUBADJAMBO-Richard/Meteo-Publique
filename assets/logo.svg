@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Logo Meteo Publique</title>
+  <desc id="logoDesc">Icone soleil et nuage suivie du nom Meteo Publique.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f6f5c" />
+      <stop offset="100%" stop-color="#4ea487" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="120" height="120" rx="24" fill="url(#bg)" />
+  <circle cx="45" cy="42" r="16" fill="#ffe087" />
+  <path
+    d="M28 78c7-16 24-22 36-16 7-13 23-14 35-4-2 14-15 22-30 22H28z"
+    fill="#eef7ff"
+  />
+
+  <text
+    x="140"
+    y="52"
+    fill="#1f6f5c"
+    font-size="34"
+    font-family="Segoe UI, Tahoma, sans-serif"
+    font-weight="700"
+  >
+    Meteo
+  </text>
+  <text
+    x="140"
+    y="88"
+    fill="#2f3b3a"
+    font-size="34"
+    font-family="Segoe UI, Tahoma, sans-serif"
+    font-weight="700"
+  >
+    Publique
+  </text>
+</svg>

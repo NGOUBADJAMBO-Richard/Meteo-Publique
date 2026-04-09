@@ -3,22 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f6f5c" />
     <title>Meteo Publique - MVP</title>
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="./assets/favicon.svg"
+      sizes="any"
+    />
     <link rel="shortcut icon" href="./assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body data-theme="light">
     <main class="app">
       <header class="app-header">
-        <h1>Meteo Publique</h1>
+        <div class="brand">
+          <img
+            src="./assets/logo.svg"
+            width="56"
+            height="56"
+            alt="Logo Meteo Publique"
+            class="brand-logo"
+          />
+          <h1>Meteo Publique</h1>
+        </div>
         <p id="subtitle">
           MVP: consommation d'une API publique, structuration des donnees,
           gestion du chargement et des erreurs.
         </p>
         <div class="top-controls">
-          <button id="lang-toggle" type="button" class="small-btn">EN</button>
-          <button id="theme-toggle" type="button" class="small-btn">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="small-btn"
+            aria-label="Passer l'interface en anglais"
+          >
+            EN
+          </button>
+          <button
+            id="theme-toggle"
+            type="button"
+            class="small-btn"
+            aria-label="Activer le mode sombre"
+            aria-pressed="false"
+          >
             Mode sombre
           </button>
         </div>
@@ -34,16 +63,22 @@
               type="text"
               placeholder="Ex: Paris"
               autocomplete="off"
+              aria-describedby="search-help"
               required
             />
             <button id="search-btn" type="submit">Rechercher</button>
           </div>
+          <p id="search-help" class="sr-only">
+            Saisissez un nom de ville puis lancez la recherche.
+          </p>
         </form>
       </section>
 
       <section class="status-panel" aria-live="polite">
-        <p id="loader" class="loader hidden">Chargement des donnees...</p>
-        <p id="error" class="error hidden" role="alert"></p>
+        <p id="loader" class="loader hidden" role="status" aria-live="polite">
+          Chargement des donnees...
+        </p>
+        <p id="error" class="error hidden" role="alert" aria-atomic="true"></p>
       </section>
 
       <section id="result" class="result hidden" aria-label="Resultats meteo">
